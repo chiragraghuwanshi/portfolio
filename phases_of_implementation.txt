@@ -1,0 +1,280 @@
+Phase 1 — Basic Layout (Foundation)
+
+First make sure the page structure works.
+
+1️⃣ Background
+
+You already did this.
+
+Background.jsx
+
+Features already done:
+
+dark blur
+
+drift animation
+
+2️⃣ MainContainer (glass panel)
+
+Create the container that holds everything.
+
+Responsibilities:
+
+center on screen
+
+80% width/height
+
+glass effect
+
+MainContainer.jsx
+
+Structure:
+
+MainContainer
+   ├ Header
+   ├ ContentArea
+   └ SectionIndicator
+
+Do NOT add logic yet.
+
+Just layout.
+
+Phase 2 — Header
+
+Create the name section at the top.
+
+Header.jsx
+
+For now just:
+
+Your Name
+
+Later you will add animation.
+
+Phase 3 — Two Column Layout
+
+Inside MainContainer create:
+
+ContentArea
+   ├ LeftPanel
+   └ RightPanel
+
+Use CSS grid or flex.
+
+Recommended:
+
+grid-template-columns: 35% 65%
+Phase 4 — Left Panel
+
+Now implement the static left panel.
+
+LeftPanel
+   ├ ProfileImage
+   └ VinylRecord
+
+Components:
+
+ProfileImage.jsx
+VinylRecord.jsx
+
+Features:
+
+Profile image
+
+top aligned
+rounded
+
+Vinyl
+
+rotation animation
+
+At this stage no music yet.
+
+Phase 5 — Navigation Buttons
+
+Add the left/right arrows.
+
+NavButtons.jsx
+
+Position:
+
+top: 50%
+transform: translateY(-50%)
+
+Place them absolute relative to MainContainer.
+
+Still no logic yet.
+
+Just make them visible.
+
+Phase 6 — Context System
+
+Now we add the state logic.
+
+Inside MainContainer:
+
+const [index, setIndex] = useState(0)
+
+Add button logic:
+
+next → setIndex(index + 1)
+prev → setIndex(index - 1)
+
+Add wrapping:
+
+(index + contexts.length) % contexts.length
+Phase 7 — RightPanel Slider
+
+Now implement the sliding system.
+
+Structure:
+
+RightPanel
+   └ Slider
+        ├ SkillsContext
+        ├ ExperienceContext
+        ├ ProjectsContext
+        ├ AchievementsContext
+        └ AboutContext
+
+Slider CSS:
+
+display: flex
+transition: transform 0.6s ease
+transform: translateX(-index * 100%)
+
+Each context:
+
+width: 100%
+flex-shrink: 0
+
+This creates the slide animation.
+
+Phase 8 — Context Components
+
+Now create the five contexts.
+
+SkillsContext.jsx
+ExperienceContext.jsx
+ProjectsContext.jsx
+AchievementsContext.jsx
+AboutContext.jsx
+
+At first just use dummy text.
+
+Example:
+
+Skills
+React
+Three.js
+C++
+Phase 9 — Smallest Units (Your idea)
+
+Now create the item components.
+
+SkillItem.jsx
+ExperienceItem.jsx
+ProjectItem.jsx
+AchievementItem.jsx
+ContactItem.jsx
+
+Example:
+
+SkillsContext
+   ├ SkillItem
+   ├ SkillItem
+   └ SkillItem
+Phase 10 — Section Indicator
+
+Add the bottom dots.
+
+● ○ ○ ○ ○
+
+Component:
+
+SectionIndicator.jsx
+
+Logic:
+
+index === dotIndex → active
+Phase 11 — Data Driven Content
+
+Now convert static content into arrays.
+
+Example:
+
+skills = [
+ "React",
+ "Three.js",
+ "C++",
+ "Docker"
+]
+
+Render using:
+
+skills.map()
+
+This makes your portfolio easy to update later.
+
+Phase 12 — Styling Polish
+
+Now improve visuals.
+
+Add:
+
+hover effects
+better spacing
+icons
+gradients
+Phase 13 — Animations
+
+Final step.
+
+Add animations:
+
+slide easing
+vinyl glow
+button hover
+context fade
+
+Later upgrades:
+
+music player
+parallax
+name animation
+Implementation Order (Simple List)
+
+Follow this exactly:
+
+1 Background
+2 MainContainer
+3 Header
+4 ContentArea
+5 LeftPanel
+6 ProfileImage
+7 VinylRecord
+8 NavButtons
+9 Navigation logic
+10 RightPanel slider
+11 Context components
+12 Item components
+13 Section indicator
+14 Data arrays
+15 Styling
+16 Animations
+
+
+
+
+
+To do after
+
+3️⃣ Each context must take full width
+
+Later when you create a context component (example SkillsContext)
+add this style to its root div:
+
+style={{
+  minWidth: "100%",
+  height: "100%"
+}}
